@@ -37,4 +37,19 @@
       }
     });
   });
+
+  // equal height for closed paper cards, so the two rows stay aligned until one is opened
+  var pubList = document.querySelector('.pub-list');
+  function equalizePapers(){
+    if (!pubList) return;
+    var max = 0;
+    pubList.style.removeProperty('--pub-h');
+    pubList.querySelectorAll('.pub-row[tabindex]:not(.expanded)').forEach(function(row){
+      max = Math.max(max, row.offsetHeight);
+    });
+    if (max) pubList.style.setProperty('--pub-h', max + 'px');
+  }
+  equalizePapers();
+  window.addEventListener('resize', equalizePapers);
+  if (document.fonts) document.fonts.ready.then(equalizePapers);
 })();
