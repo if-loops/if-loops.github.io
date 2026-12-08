@@ -4,9 +4,8 @@
 import { getStroke } from './vendor/perfect-freehand.mjs';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const TARGETS = '.hero-photo, .contact-row a, .tl-card, .pub-row, .pub-org-pill';
-// section dividers: only the top edge is drawn
-const RULES = 'section, footer';
+const TARGETS = '.hero-photo';
+const SIZE = 3.2;
 
 // small seeded RNG so each box keeps the same wobble across redraws
 function rng(seed) {
@@ -50,54 +49,48 @@ function edge(x0, y0, x1, y1, rand, size) {
 function draw(el, svg, seed, host) {
   const w = el.offsetWidth, h = el.offsetHeight;
   if (!w || !h) return;
-  const rule = el.matches(RULES);
-  const small = el.classList.contains('pub-org-pill');
-  const size = rule ? 2.2 : small ? 2 : el.closest('.contact-row') ? 2.6 : 3.2;
   const rand = rng(seed);
-  const inset = small ? 0.5 : 1;
-  const sides = rule ? [[0, 1, w, 1]] : [
-    [inset, inset, w - inset, inset],
-    [w - inset, inset, w - inset, h - inset],
-    [w - inset, h - inset, inset, h - inset],
-    [inset, h - inset, inset, inset],
+  const sides = [
+    [1, 1, w - 1, 1],
+    [w - 1, 1, w - 1, h - 1],
+    [w - 1, h - 1, 1, h - 1],
+    [1, h - 1, 1, 1],
   ];
   svg.setAttribute('width', w);
   svg.setAttribute('height', h);
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  // inline size beats the icon-sizing rules (.contact-row svg, .pub-row-meta svg)
   svg.style.width = w + 'px';
   svg.style.height = h + 'px';
-  // outlines hosted in a wrapper sit over the box; otherwise they sit at the box's own origin
+  // outlines hosted in a parent sit over the box; otherwise they sit at the box's own origin
   svg.style.left = (host === el ? 0 : el.offsetLeft) + 'px';
   svg.style.top = (host === el ? 0 : el.offsetTop) + 'px';
   svg.replaceChildren(...sides.map(([x0, y0, x1, y1]) => {
     const p = document.createElementNS(SVG_NS, 'path');
     // taper scales with the side's length so short sides don't turn into blobs
     const len = Math.hypot(x1 - x0, y1 - y0);
-    p.setAttribute('d', pathFromStroke(getStroke(edge(x0, y0, x1, y1, rand, size), {
-      size, thinning: 0.55, smoothing: 0.6, streamline: 0.35, simulatePressure: false,
-      start: { taper: Math.min(size * 3, len * 0.18) }, end: { taper: Math.min(size * 4, len * 0.22) },
+    p.setAttribute('d', pathFromStroke(getStroke(edge(x0, y0, x1, y1, rand, SIZE), {
+      size: SIZE, thinning: 0.55, smoothing: 0.6, streamline: 0.35, simulatePressure: false,
+      start: { taper: Math.min(SIZE * 3, len * 0.18) }, end: { taper: Math.min(SIZE * 4, len * 0.22) },
     })));
     return p;
   }));
 }
 
-const boxes = [...document.querySelectorAll(TARGETS + ', ' + RULES)];
+const boxes = [...document.querySelectorAll(TARGETS)];
 const observer = new ResizeObserver(entries => {
   for (const { target } of entries) target._sketch && draw(target, target._sketch.svg, target._sketch.seed, target._sketch.host);
 });
 
 boxes.forEach((el, i) => {
-  // .tl-card clips its overflow (for the logo) and an <img> can't hold children,
-  // so their outlines live in the parent instead
-  const host = el.matches('.tl-card, img') ? el.parentElement : el;
+  // an <img> can't hold children, so its outline lives in the parent instead
+  const host = el.matches('img') ? el.parentElement : el;
   const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('class', el.matches(RULES) ? 'sketch-border rule' : 'sketch-border');
+  svg.setAttribute('class', 'sketch-border');
   svg.setAttribute('aria-hidden', 'true');
   host.appendChild(svg);
   el._sketch = { svg, host, seed: 7919 * (i + 1) };
   draw(el, svg, el._sketch.seed, host);
-  el.classList.add(el.matches(RULES) ? 'sketched-rule' : 'sketched');
+  el.classList.add('sketched');
   observer.observe(el);
 });
 

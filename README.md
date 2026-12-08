@@ -4,18 +4,17 @@ Personal site for Stefan Schöpf, served directly by GitHub Pages as a static si
 
 ## Structure
 
-- `index.html` — the whole page
+- `index.html` — the whole page: intro, research interests, selected publications, experience, awards, talks & service
 - `assets/css/style.css` — all styles
-- `assets/js/main.js` — click-to-expand for career cards and publications
-- `assets/js/sketch.js` — redraws box outlines as hand-drawn pen strokes (boxes fall back to plain CSS borders without it)
+- `assets/js/sketch.js` — redraws the headshot border as a hand-drawn pen stroke (falls back to a plain CSS border without it)
 - `assets/js/vendor/perfect-freehand.mjs` — pen-stroke library used by `sketch.js` (MIT)
-- `assets/img/` — headshot and company/university logos
+- `assets/img/` — headshot
 - `images/` — favicons
 
 ## Editing
 
-Just edit `index.html` (and `assets/css/style.css` / `assets/js/main.js` as needed) and push to `main`. GitHub Pages picks up changes automatically within a minute or two.
+Just edit `index.html` (and `assets/css/style.css` as needed) and push to `main`. GitHub Pages picks up changes automatically within a minute or two.
 
-`sketch.js` is an ES module, which browsers won't run from `file://`. To preview the hand-drawn outlines locally, run `python3 -m http.server` in the repo and open http://localhost:8000.
+Each publication is an `<li class="pub">` with title, authors (own name in `<b>`), venue and year, links, and a one-line summary. Experience entries are one `<li>` each, newest first.
 
-Career entries alternate `left` (top row) and `right` (bottom row) in the timeline; when adding a new role at the top, flip the side of every existing entry.
+`sketch.js` is an ES module, which browsers won't run from `file://`. To preview the hand-drawn outline locally, run `python3 -m http.server` in the repo and open http://localhost:8000.

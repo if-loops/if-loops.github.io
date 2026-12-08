@@ -12,5 +12,7 @@
 			"sizes": "512x512",
 			"type": "image/png"
 		}
-	]
+	],
+	"theme_color": "#FAF8F3",
+	"background_color": "#FAF8F3"
 }
