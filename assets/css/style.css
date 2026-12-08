@@ -39,6 +39,9 @@
   .hero .role{font-family:var(--font-mono);font-size:13px;color:var(--muted);margin:10px 0 0;}
   .hero .bio{font-size:18px;line-height:1.5;margin:0 0 10px;text-wrap:pretty;}
   .links{font-family:var(--font-mono);font-size:13px;color:var(--muted);margin:0;}
+  .email{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:4px 0 0;}
+  /* address breaks only before [at] on narrow screens */
+  .email span{white-space:nowrap;}
 
   /* ---------- SECTIONS ---------- */
   section{padding-block:26px;border-top:1px solid var(--faint);}

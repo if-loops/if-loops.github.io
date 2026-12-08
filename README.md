@@ -1,6 +1,6 @@
 # if-loops.github.io
 
-Personal site for Stefan Schöpf, served directly by GitHub Pages as a static site — no build step, no Jekyll.
+Personal site for Stefan Schöpf (https://stefanschoepf.com), served directly by GitHub Pages as a static site — no build step, no Jekyll.
 
 ## Structure
 
